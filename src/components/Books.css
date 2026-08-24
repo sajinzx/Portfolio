@@ -1,0 +1,118 @@
+.books-section {
+  text-align: center;
+}
+
+.books-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  margin: -1rem 0 3rem;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem;
+  text-align: left;
+}
+
+.book-card {
+  display: flex;
+  background: var(--tertiary-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+  transition: transform var(--transition-fast);
+  position: relative;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-spine {
+  width: 20px;
+  background: linear-gradient(to right, var(--accent-red), var(--accent-red-hover));
+  border-right: 1px solid rgba(0,0,0,0.5);
+  box-shadow: inset -2px 0 5px rgba(0,0,0,0.3);
+}
+
+.book-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+
+.book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.book-genre {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.book-status {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.book-status.read {
+  background: rgba(194, 168, 120, 0.2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-gold);
+}
+
+.book-status.want-to-read {
+  background: rgba(124, 26, 26, 0.2);
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+}
+
+.book-status.reading {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.book-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.book-author {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.book-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 1.5rem 0;
+}
+
+.book-takeaway {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.book-footer {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}

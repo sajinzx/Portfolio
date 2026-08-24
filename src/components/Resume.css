@@ -1,0 +1,100 @@
+.resume-section {
+  text-align: center;
+  background-color: var(--secondary-bg);
+}
+
+.resume-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+@media screen and (min-width: 768px) {
+  .resume-container {
+    flex-direction: row;
+    justify-content: center;
+    gap: 5rem;
+    text-align: left;
+  }
+}
+
+.resume-preview {
+  background: #eae0c8;
+  width: 250px;
+  height: 320px;
+  padding: 2rem;
+  box-shadow: 10px 10px 30px rgba(0,0,0,0.8);
+  border: 1px solid #d4c8b0;
+  position: relative;
+  transform: rotate(-2deg);
+  transition: transform var(--transition-slow);
+}
+
+.resume-preview:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.resume-preview::before {
+  content: "TOP SECRET";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: rgba(124, 26, 26, 0.1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.resume-header h3 {
+  color: #3a2b24;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.resume-header p {
+  color: #8c7e65;
+  font-size: 0.7rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resume-line {
+  height: 4px;
+  background-color: rgba(58, 43, 36, 0.2);
+  margin-bottom: 0.8rem;
+  border-radius: 2px;
+}
+
+.resume-line.short {
+  width: 60%;
+}
+
+.resume-actions {
+  max-width: 400px;
+}
+
+.resume-text {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.resume-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-icon {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}

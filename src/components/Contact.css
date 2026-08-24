@@ -1,0 +1,41 @@
+.contact-section {
+  text-align: center;
+  padding-bottom: 8rem; /* Extra padding for footer */
+}
+
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-text {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin: 2rem 0 3rem;
+  line-height: 1.8;
+}
+
+.contact-btn {
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  margin-bottom: 4rem;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 3rem;
+}
+
+.contact-icon {
+  font-size: 1.8rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.contact-icon:hover {
+  color: var(--accent-red);
+  transform: translateY(-3px);
+}
