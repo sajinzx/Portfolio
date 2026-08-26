@@ -6,7 +6,8 @@
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at center, var(--tertiary-bg) 0%, var(--primary-bg) 80%);
+  background: transparent;
+  pointer-events: none;
 }
 
 .hero-vignette {
@@ -23,6 +24,7 @@
   z-index: 10;
   padding: 0 2rem;
   max-width: 800px;
+  pointer-events: auto;
 }
 
 .hero-title {

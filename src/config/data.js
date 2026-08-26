@@ -8,6 +8,11 @@ export const CONFIG = {
     about: "I am a student and developer with a deep passion for technology, software development, and problem solving. I enjoy exploring complex technical challenges and building projects that have real-world impact. Currently, I am expanding my knowledge in modern web technologies and systems programming, constantly pushing myself to learn and create.",
     resumeUrl: "/resume.pdf"
   },
+  assets: {
+    heroCharacterImage: "/assets/characters/michael-corleone.jpg",
+    officeBackground: "/assets/3d/office.jpg",
+    deskForeground: "/assets/3d/desk.jpg"
+  },
   skills: [
     {
       category: "Programming",

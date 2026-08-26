@@ -34,11 +34,26 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--primary-bg);
+  background-color: transparent;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+}
+
+.content-overlay {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.content-overlay .section,
+footer {
+  pointer-events: auto;
+}
+
+.navbar {
+  pointer-events: auto;
 }
 
 /* Film Grain Texture */
@@ -99,6 +114,10 @@ img {
   padding: 6rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
+  background: rgba(10, 10, 10, 0.5); /* added subtle backing for readability */
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  margin-bottom: 2rem;
 }
 
 .btn {
