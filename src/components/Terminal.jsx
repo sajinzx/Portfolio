@@ -32,11 +32,13 @@ const Terminal = () => {
       const initialVfs = {
         '/': { type: 'dir', children: ['home'] },
         '/home': { type: 'dir', children: ['sajin'] },
-        '/home/sajin': { type: 'dir', children: ['about', 'projects', 'interests', 'books', 'achievements', 'resume', 'contact', 'github'] },
+        '/home/sajin': { type: 'dir', children: ['about', 'projects', 'experience', 'interests', 'books', 'achievements', 'resume', 'contact', 'github'] },
         '/home/sajin/about': { type: 'dir', children: ['about.txt', 'skills.txt'] },
         '/home/sajin/about/about.txt': { type: 'file', content: CONFIG.personal.about },
         '/home/sajin/about/skills.txt': { type: 'file', content: CONFIG.skills.map(s => `${s.category}:\n  ${s.items.join(', ')}`).join('\n\n') },
         '/home/sajin/projects': { type: 'dir', children: [] },
+        '/home/sajin/experience': { type: 'dir', children: ['experience.txt'] },
+        '/home/sajin/experience/experience.txt': { type: 'file', content: CONFIG.experience.map(e => `${e.period} - ${e.role}, ${e.org}\n  ${e.description}`).join('\n\n') },
         '/home/sajin/interests': { type: 'dir', children: ['interests.txt'] },
         '/home/sajin/interests/interests.txt': { type: 'file', content: CONFIG.interests.map(i => `- ${i.title}`).join('\n') },
         '/home/sajin/books': { type: 'dir', children: ['books.txt'] },
@@ -264,6 +266,7 @@ const Terminal = () => {
         break;
 
       case 'projects':
+      case 'experience':
       case 'about':
       case 'interests':
       case 'books':

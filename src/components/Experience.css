@@ -1,0 +1,79 @@
+.experience-section {
+  text-align: center;
+}
+
+.experience-list {
+  position: relative;
+  max-width: 800px;
+  margin: 3rem auto 0;
+  padding: 1rem 0 1rem 2.5rem;
+  text-align: left;
+}
+
+.experience-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background-color: var(--border-color);
+}
+
+.experience-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.experience-dot {
+  position: absolute;
+  top: 1.6rem;
+  left: -2.5rem;
+  width: 15px;
+  height: 15px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  border: 3px solid var(--primary-bg);
+  box-shadow: 0 0 0 2px var(--border-gold);
+  z-index: 2;
+}
+
+.experience-content {
+  background: var(--tertiary-bg);
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.experience-period {
+  color: var(--accent-gold, var(--border-gold));
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.experience-role {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  margin: 0.4rem 0 0.2rem;
+  font-size: 1.3rem;
+}
+
+.experience-org {
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+}
+
+.experience-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .experience-list {
+    padding-left: 2rem;
+  }
+  .experience-dot {
+    left: -2rem;
+  }
+}

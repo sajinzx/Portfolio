@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub } from 'react-icons/fi';
+import { FiGithub, FiExternalLink } from 'react-icons/fi';
 import { CONFIG } from '../config/data';
 import './Projects.css';
 
@@ -8,7 +8,7 @@ const Projects = () => {
   const [filter, setFilter] = useState('All');
   const projects = CONFIG.projects.filter(p => filter === 'All' || p.category === filter);
 
-  const filters = ['All', 'Web', 'ML', 'IoT'];
+  const filters = ['All', 'Web', 'ML'];
 
   return (
     <section id="projects" className="section projects-section">
@@ -45,13 +45,20 @@ const Projects = () => {
               <div className="project-header">
                 <h3 className="project-title">{project.name}</h3>
                 <div className="project-links">
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" title="Live site"><FiExternalLink /></a>
+                  )}
                   {project.url && (
                     <a href={project.url} target="_blank" rel="noreferrer"><FiGithub /></a>
                   )}
                 </div>
               </div>
 
-              <p className="project-description">{project.description}</p>
+              <span className="project-status">{project.status}</span>
+
+              <ul className="project-highlights">
+                {project.highlights.map((h, i) => <li key={i}>{h}</li>)}
+              </ul>
 
               <div className="project-footer">
                 <span className="project-language">{project.tech}</span>

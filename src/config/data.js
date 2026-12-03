@@ -5,7 +5,7 @@ export const CONFIG = {
     email: "sajin.mk06@gmail.com",
     githubUsername: "sajinzx",
     linkedinUsername: "sajin-mk",
-    about: "I am an Integrated M.Sc. Software Systems student at PSG College of Technology, Coimbatore (8.66 CGPA), with a deep interest in machine learning, quant research, algorithmic trading and full stack development. I build things that blend code with real-world impact - from clustering-based portfolio optimization to IoT automation and full stack platforms. Alongside my studies, I currently work as a Business Strategist at Acala Solutions, after stints at ZeroMOQ (Founder's Office), Farmley (Marketing) and GOAT Robotics (SEO).",
+    about: "I am an Integrated M.Sc. Software Systems student at PSG College of Technology, Coimbatore (8.67 CGPA), and a software systems student who connects dots quickly and applies intuition to turn ambiguous problems into working software. I am strong in C++, Python and Java, with full-stack and data-driven research projects, startup exposure through business and founder's-office roles, and wins in paper and pitch competitions. I currently serve as Secretary of the Computational Sciences Association.",
     resumeUrl: "resume.pdf"
   },
   assets: {
@@ -16,53 +16,100 @@ export const CONFIG = {
   skills: [
     {
       category: "Languages",
-      items: ["Python", "C", "C++", "JavaScript", "HTML", "CSS"]
+      items: ["C++", "C", "Python", "Java", "JavaScript", "TypeScript", "SQL"]
     },
     {
-      category: "Frameworks & Libraries",
-      items: ["React.js", "Node.js", "Express.js", "Pandas"]
+      category: "Core CS",
+      items: ["Data Structures & Algorithms", "OOP", "Operating Systems", "DBMS", "Low-latency C++"]
+    },
+    {
+      category: "Backend & Web",
+      items: ["Node.js", "Express.js", "REST APIs", "JWT / OAuth", "React.js", "FastAPI"]
     },
     {
       category: "Databases",
-      items: ["MySQL", "MongoDB", "OracleDB"]
+      items: ["PostgreSQL", "MySQL", "MongoDB", "OracleDB"]
+    },
+    {
+      category: "Data & ML",
+      items: ["NumPy", "Pandas", "SciPy", "scikit-learn", "Matplotlib", "Clustering, PCA, Hypothesis Testing"]
     },
     {
       category: "Tools & Platforms",
-      items: ["Git", "GitHub", "VS Code", "Linux", "Windows"]
-    },
-    {
-      category: "Areas of Interest",
-      items: ["Machine Learning", "Quant Research", "Full Stack Development", "Algorithmic Trading"]
+      items: ["Git", "GitHub Actions (CI)", "VS Code", "Claude Code", "Linux", "Windows"]
     }
   ],
   projects: [
     {
-      name: "Minimum Variance Portfolio in Clusters of Pharma Industry",
+      name: "Hierarchical Clustering for Dimensionality Reduction of the S&P 500",
       category: "ML",
-      description: "Applied agglomerative clustering with Ward's method to reduce the Nifty Pharma index from 20 to 7 optimal clusters, followed by minimum variance portfolio optimization.",
-      tech: "Python / Clustering",
+      status: "Research Work",
+      tech: "Python / Clustering / Portfolio Optimization",
+      highlights: [
+        "Reduced a 314-stock S&P 500 universe (2015-2025) to 49 clusters using Ward hierarchical clustering on a correlation distance; the number of clusters was chosen by silhouette score, and the clusters matched industry sectors with no labels supplied.",
+        "Built a two-stage minimum variance optimizer (within clusters, then across clusters) so that only small, well-conditioned covariance matrices are inverted; compared two long-only constraint methods (truncation vs. iterative exclusion).",
+        "Cut annualized volatility to 13.1-14.0% vs. 18.0% for the index; reached an out-of-sample Sharpe ratio of 1.23; Ward clustering outscored K-Means and DBSCAN on silhouette."
+      ],
+      liveUrl: null,
       url: null
     },
     {
-      name: "Home Automation using ESP32",
-      category: "IoT",
-      description: "IoT-based home automation system using ESP32 and Blynk for remote appliance control through smartphones over Wi-Fi.",
-      tech: "ESP32 / Blynk",
-      url: "https://github.com/sajinzx/HomeAutomationUsingESP32"
-    },
-    {
-      name: "AlmaMatters",
+      name: "ServiGo - Vehicle Service Marketplace",
       category: "Web",
-      description: "Alumni management and networking platform connecting institutions, alumni and students through mentorship, events and career networking.",
-      tech: "Full Stack",
-      url: "https://github.com/sajinzx/AlmaMatters"
-    },
-    {
-      name: "ServiGo",
-      category: "Web",
-      description: "Service-booking platform connecting users with local mechanics, featuring service history and real-time service updates.",
-      tech: "React.js / Express.js / MySQL",
+      status: "Live",
+      tech: "React, Express, TypeScript, PostgreSQL, FastAPI",
+      highlights: [
+        "USP: matches a customer's vehicle fault to the best nearby verified workshop, with a price and time estimate, instead of the rating-only matching in v1.",
+        "On a simulated week (1,262 bookings, 150 workshops), tuned matching cut mean ETA from 26.9 to 5.1 min, lifted offer acceptance from 31.7% to 76.2% and cut job-share Gini (fairness) from 0.89 to 0.28.",
+        "Reliable by design: transactional-outbox queue with retries, a double-entry ledger that balances to zero across 1,000 simulated payments, and 7 ML models, each behind a rule-based fallback."
+      ],
+      liveUrl: "https://servigo-sajinzxs-projects.vercel.app/",
       url: "https://github.com/sajinzx/Servigo"
+    },
+    {
+      name: "AlmaMatters - Alumni-Student Networking Platform",
+      category: "Web",
+      status: "Live",
+      tech: "React, Node.js, Express, PostgreSQL",
+      highlights: [
+        "USP: one platform where institutions, alumni and students connect, with mentorship, jobs and messaging in one place.",
+        "3 role-based portals (student, alumni, admin) with JWT and Google sign-in.",
+        "Backed by 66 REST endpoints across 12 modules and a 35-table PostgreSQL schema, with 15 database triggers keeping like and comment counts consistent."
+      ],
+      liveUrl: "https://alma-matters-v1.vercel.app/",
+      url: "https://github.com/sajinzx/AlmaMatters"
+    }
+  ],
+  experience: [
+    {
+      role: "Secretary",
+      org: "Computational Sciences Association",
+      period: "Aug 2026 - Present",
+      description: "Serving as Secretary of the Computational Sciences Association."
+    },
+    {
+      role: "Business Strategist",
+      org: "Acala Solutions",
+      period: "Jun 2026 - Nov 2026",
+      description: "Developed business leads and converted 4 clients."
+    },
+    {
+      role: "Founder's Office Intern",
+      org: "ZeroMOQ",
+      period: "Dec 2025 - Jun 2026",
+      description: "Prepared reports and contributed to platform development."
+    },
+    {
+      role: "Marketing Intern",
+      org: "Farmley",
+      period: "Jul 2025 - Dec 2025",
+      description: "Managed the Peelamedu region's go-to-market."
+    },
+    {
+      role: "SEO Analyst",
+      org: "GOAT Robotics",
+      period: "May 2025 - Jun 2025",
+      description: "Optimized pages for search ranking with the founders."
     }
   ],
   interests: [
@@ -103,14 +150,19 @@ export const CONFIG = {
   ],
   achievements: [
     {
-      year: "2025-26",
-      title: "Winner - Kriya Think Build Pitch",
-      description: "Won the Think Build Pitch competition at Kriya."
+      year: "Oct 2026",
+      title: "Winner - CommitCon, GitHub Club",
+      description: "Won CommitCon, the GitHub Club competition (2026-27)."
     },
     {
       year: "2025-26",
-      title: "Runner - IEEE InnovateX Paper Presentation",
+      title: "Runner-up - IEEE InnovateX Paper Presentation",
       description: "Runner-up in the IEEE InnovateX paper presentation event."
+    },
+    {
+      year: "2025-26",
+      title: "Winner - Kriya Think Build Pitch",
+      description: "Won the Think Build Pitch competition at Kriya."
     },
     {
       year: "2024-25",
@@ -121,11 +173,6 @@ export const CONFIG = {
       year: "2023-24",
       title: "Student Ambassador",
       description: "Represented the institution as a Student Ambassador."
-    },
-    {
-      year: "2023-24",
-      title: "State Level Hockey Player",
-      description: "Played hockey at the state level."
     }
   ]
 };

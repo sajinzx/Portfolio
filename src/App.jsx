@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Interests from './components/Interests';
 import Books from './components/Books';
 import Resume from './components/Resume';
@@ -23,6 +24,7 @@ function App() {
       <About />
       <Skills />
       <Projects />
+      <Experience />
       <Interests />
       <Books />
       <Resume />
