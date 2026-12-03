@@ -44,33 +44,24 @@ const Terminal = () => {
         '/home/sajin/achievements': { type: 'dir', children: ['achievements.txt'] },
         '/home/sajin/achievements/achievements.txt': { type: 'file', content: CONFIG.achievements.map(a => `${a.year} - ${a.title}\n  ${a.description}`).join('\n\n') },
         '/home/sajin/resume': { type: 'dir', children: ['resume.url'] },
-        '/home/sajin/resume/resume.url': { type: 'file', content: `URL: ${window.location.origin}${CONFIG.personal.resumeUrl}\nRun 'resume' to open it in a new tab.` },
+        '/home/sajin/resume/resume.url': { type: 'file', content: `URL: ${new URL(CONFIG.personal.resumeUrl, window.location.href).href}\nRun 'resume' to open it in a new tab.` },
         '/home/sajin/contact': { type: 'dir', children: ['contact.txt'] },
         '/home/sajin/contact/contact.txt': { type: 'file', content: `Email: ${CONFIG.personal.email}\nGitHub: ${CONFIG.personal.githubUsername}\nLinkedIn: ${CONFIG.personal.linkedinUsername}` },
         '/home/sajin/github': { type: 'dir', children: ['github.url'] },
         '/home/sajin/github/github.url': { type: 'file', content: `https://github.com/${CONFIG.personal.githubUsername}` }
       };
 
-      try {
-        const response = await fetch(`https://api.github.com/users/${CONFIG.personal.githubUsername}/repos?sort=updated&per_page=10`);
-        if (response.ok) {
-          const data = await response.json();
-          const validProjects = data.filter(repo => !repo.fork);
-          const projectNames = [];
-          validProjects.forEach(p => {
-            const safeName = p.name.replace(/\s+/g, '-').toLowerCase();
-            projectNames.push(safeName);
-            initialVfs[`/home/sajin/projects/${safeName}`] = { type: 'dir', children: ['README.md', 'project.txt', 'github.url'] };
-            initialVfs[`/home/sajin/projects/${safeName}/README.md`] = { type: 'file', content: `# ${p.name}\n\n${p.description || "No description."}` };
-            initialVfs[`/home/sajin/projects/${safeName}/project.txt`] = { type: 'file', content: `Name: ${p.name}\nLanguage: ${p.language || 'N/A'}\nStars: ${p.stargazers_count}\nForks: ${p.forks_count}` };
-            initialVfs[`/home/sajin/projects/${safeName}/github.url`] = { type: 'file', content: p.html_url };
-          });
-          initialVfs['/home/sajin/projects'].children = projectNames;
-        }
-      } catch (error) {
-        console.error("Failed to fetch projects for VFS", error);
-      }
-      
+      const projectNames = [];
+      CONFIG.projects.forEach(p => {
+        const safeName = p.name.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+        projectNames.push(safeName);
+        initialVfs[`/home/sajin/projects/${safeName}`] = { type: 'dir', children: ['README.md', 'project.txt', 'github.url'] };
+        initialVfs[`/home/sajin/projects/${safeName}/README.md`] = { type: 'file', content: `# ${p.name}\n\n${p.description}` };
+        initialVfs[`/home/sajin/projects/${safeName}/project.txt`] = { type: 'file', content: `Name: ${p.name}\nTech: ${p.tech}\nCategory: ${p.category}` };
+        initialVfs[`/home/sajin/projects/${safeName}/github.url`] = { type: 'file', content: p.url || 'Private repository' };
+      });
+      initialVfs['/home/sajin/projects'].children = projectNames;
+
       setVfs(initialVfs);
     };
 
